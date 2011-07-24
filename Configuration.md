@@ -1,4 +1,4 @@
-Gnome-shell-pomodoro settings are stored in a JSON file in ~/.gnome_shell_pomodoro.json. Please start by copying the default configuration file [gnome_shell_pomodoro.json](https://github.com/codito/gnome-shell-pomodoro/blob/master/gnome_shell_pomodoro.json) to ~/.gnome_shell_pomodoro.json.
+Gnome-shell-pomodoro settings are stored in a JSON file in ~/.gnome_shell_pomodoro.json. Please start by copying the default configuration file [gnome_shell_pomodoro.json](https://github.com/codito/gnome-shell-pomodoro/blob/master/gnome_shell_pomodoro.json) to $XDG_CONFIG_HOME/gnome-shell-pomodoro/gnome_shell_pomodoro.json (usually ~/.config/gnome-shell-pomodoro/gnome_shell_pomodoro.json)
 
 ## File structure
 Config file is a simple [JSON](http://en.wikipedia.org/wiki/JSON) file. Available set of options are organized as categories. For instance, *timer* category contains various options to tweak the duration of a pomodoro session or a pause.
