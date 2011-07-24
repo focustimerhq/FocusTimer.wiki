@@ -7,11 +7,13 @@ In a category, each option is a simple Key-Value pair.
 
 ## Available options
 ### Category: timer
-* *pomodoro_duration* <int> : duration of a pomodoro in seconds
-* *short_pause_duration* <int> : duration of a short pomodoro break in seconds
-* *long_pause_duration* <int> : duration of a long pomodoro break in seconds
+* **pomodoro_duration** <int> : duration of a pomodoro in seconds. Default: _1500_
+* **short_pause_duration** <int> : duration of a short pomodoro break in seconds. Default: _300_
+* **long_pause_duration** <int> : duration of a long pomodoro break in seconds. Default: _900_
 
 ### Category: ui
-* *key_toggle_timer* <string> : key sequence that can be used globally to toggle(start/stop) the state of pomodoro timer (note: this is available in "experimental" branch).
+* **show_messages** <bool> : if _true_ displays notification messages for pomodoro status changes (start, short break, long break). Default: _true_
+* **show_elapsed_time** <bool> : if _false_ displays a countdown timer instead of elapsed time. Default: _true_
+* **key_toggle_timer** <string> : key sequence that can be used globally to toggle(start/stop) the state of pomodoro timer (note: this is available in "experimental" branch)
 
 That was easy!
