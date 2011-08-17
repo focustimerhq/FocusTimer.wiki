@@ -14,6 +14,7 @@ In a category, each option is a simple Key-Value pair.
 ### Category: ui
 * **show_messages** <bool> : if _true_ displays notification messages for pomodoro status changes (start, short break, long break). Default: _true_
 * **show_elapsed_time** <bool> : if _false_ displays a countdown timer instead of elapsed time. Default: _true_
+* **show_persistent_break_message** <bool>: if _true_ displays a message across the screen for break messages. Default: _false_
 * **key_toggle_timer** <string> : key sequence that can be used globally to toggle(start/stop) the state of pomodoro timer (note: this is available in "experimental" branch)
 
 That was easy!
