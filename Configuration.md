@@ -1,21 +1,16 @@
-Gnome-shell-pomodoro settings are stored in a JSON file in ~/.gnome_shell_pomodoro.json. Please start by copying the default configuration file [gnome_shell_pomodoro.json](https://github.com/codito/gnome-shell-pomodoro/blob/master/gnome_shell_pomodoro.json) to $XDG_CONFIG_HOME/gnome-shell-pomodoro/gnome_shell_pomodoro.json (usually ~/.config/gnome-shell-pomodoro/gnome_shell_pomodoro.json)
+Gnome-shell-pomodoro settings are stored with [GSettings](http://developer.gnome.org/gio/unstable/GSettings.html) which uses [dconf](https://live.gnome.org/dconf) as the backend store. It's a simple Key based configuration system.
 
-## File structure
-Config file is a simple [JSON](http://en.wikipedia.org/wiki/JSON) file. Available set of options are organized as categories. For instance, *timer* category contains various options to tweak the duration of a pomodoro session or a pause.
+We recommend you use the Options menu to configure Pomodoro extension. If you still want to tinker with settings, you can use `dconf-editor`, settings for pomodoro are in *org->gnome->shell->extensions->pomodoro* tree.
 
-In a category, each option is a simple Key-Value pair. 
+Pomodoro [gschema file](https://github.com/codito/gnome-shell-pomodoro/blob/master/org.gnome.shell.extensions.pomodoro.gschema.xml.in) also lists all configuration options.
 
-## Available options
-### Category: timer
-* **pomodoro_duration** <int> : duration of a pomodoro in seconds. Default: _1500_
-* **short_pause_duration** <int> : duration of a short pomodoro break in seconds. Default: _300_
-* **long_pause_duration** <int> : duration of a long pomodoro break in seconds. Default: _900_
+## Available options (in order of appearance in Options menu)
+ <UI Text> | <DConf key> <value type> : <Description>
 
-### Category: ui
-* **show_messages** <bool> : if _true_ displays notification messages for pomodoro status changes (start, short break, long break). Default: _true_
-* **show_elapsed_time** <bool> : if _false_ displays a countdown timer instead of elapsed time. Default: _true_
-* **show_persistent_break_message** <bool>: if _true_ displays a message across the screen for break messages. Default: _false_
-* **key_toggle_timer** <string> : key sequence that can be used globally to toggle(start/stop) the state of pomodoro timer
-* **sound_command** <string> : runs the command after a break ends, can be used to play a sound. E.g. "aplay -q /usr/share/sounds/generic.wav".
+* **Reset Counts and Timers** : resets your pomodoro session count
+* **Away from desk** | away-from-desk <bool> : Automatically start next pomodoro session after pause. Useful if you're sitting away from computer.
+* **Control presence status** | change-presence-status <bool> : During a pomodoro session, mark your IM presence status to Busy
+* **Show dialog messages** | show-notification-dialogs <bool> : After completion of a pomodoro session, show a dialog box (system modal) that will force you to take a break :) 
+* **Sound notifications** | play-sounds <bool> : Notify completion of pomodoro by playing a sound
 
-That was easy!
+To change the sound played for Pomodoro events, you can modify **sound-uri** with gsettings; or replace `~/.local/share/gnome-shell/extensions/pomodoro@arun.codito.in/bell.wav` file.
