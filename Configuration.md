@@ -5,7 +5,7 @@ We recommend you use the Options menu to configure Pomodoro extension. If you st
 Pomodoro [gschema file](https://github.com/codito/gnome-shell-pomodoro/blob/master/org.gnome.shell.extensions.pomodoro.gschema.xml.in) also lists all configuration options.
 
 ## Available options (in order of appearance in Options menu)
- <UI Text> | <DConf key> <value type> : <Description>
+`<UI Text> | <DConf key> <value type> : <Description>`
 
 * **Reset Counts and Timers** : resets your pomodoro session count
 * **Away from desk** | away-from-desk <bool> : Automatically start next pomodoro session after pause. Useful if you're sitting away from computer.
