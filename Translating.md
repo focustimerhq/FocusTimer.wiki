@@ -1,6 +1,4 @@
-# Translating gnome-pomodoro
-
-## Add a new translation
+# Add a new translation
 
 To add a new translation, first generate a new `gnome-pomodoro.pot` file from the current code:
 
@@ -27,7 +25,7 @@ msgstr "世界你好!"
 
 Note: do not use non breaking space characters to avoid problematic display issues.
 
-## Update a translation
+# Update a translation
 
 First generate the required Makefiles from sources:
 
@@ -44,7 +42,7 @@ $ msgmerge --update <locale>.po gnome-pomodoro.po
 
 Finally, open the <locale>.po file and check for new or 'fuzzy' strings. This can be done manually with your favorite text editor or automatically with a PO editor.
 
-## Testing your translation
+# Testing your translation
 
 To test your translation, compile the source `<locale>.po` file and install it on
 your system:
@@ -55,7 +53,7 @@ To launch gnome-pomodoro with a specific locale:
 
     $ LANG=<locale> gnome-pomodoro
 
-## Sending your translation
+# Sending your translation
 
 Translations can be sent via GitHub pull request to <https://github.com/codito/gnome-shell-pomodoro>.
 Beware of pulling the source `<locale>.po` file, not the compiled `<locale>.mo` file.
@@ -63,11 +61,11 @@ Beware of pulling the source `<locale>.po` file, not the compiled `<locale>.mo` 
 Thank you for your interest in translating gnome-pomodoro!
 
 
-## Original Authors
+# Original Authors
 
 This guide was originally written by [Remy Marquis](https://github.com/rmarquis/pacaur/blob/master/po/HOWTO) and adapted by [neitsab](https://github.com/neitsab).
 
 
-## Resources
+# Resources
 
 <http://www.gnu.org/software/gettext/manual/gettext.html>
