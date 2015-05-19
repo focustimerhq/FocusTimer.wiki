@@ -1,13 +1,16 @@
-# Add a new translation
+This is a quick guide on how to get started with translating gnome-pomodoro and how to update existing translations.
 
-To add a new translation, first generate a new `gnome-pomodoro.pot` file from the current code:
+To start, open a terminal, grab the source code and go to "po" directory
 
-```bash
-$ cd gnome-shell-pomodoro/
-$ ./autogen.sh --prefix=/usr --datadir=/usr/share
-$ cd po/
-$ make gnome-pomodoro.pot
-```
+    $ git clone git@github.com:codito/gnome-pomodoro.git
+    $ cd po
+
+
+# Adding new translation
+
+You'll need to generate `gnome-pomodoro.pot` file (a .po file template) from the current code:
+
+    $ intltool-update --pot
 
 Then initialize a new `<locale>.po` file where `<locale>` is one of the locales returned by `locale -a`:
 
@@ -15,7 +18,18 @@ Then initialize a new `<locale>.po` file where `<locale>` is one of the locales 
 
 If applicable, use the 'short' locale (de, es, fr, ...) to make it available to all sublocales. Use the regular locale (en_GB, en_AU, ..., zh_CN, zh_TW) when this is not applicable.
 
-Open the `<locale>.po` file with your favorite text editor or with a specialized PO editor and add your translation in the `msgstr` fields. Do not replace the original text in the `msgid` fields:
+Add new locale to LINGUAS file.
+
+
+# Translating
+
+Open the `<locale>.po` file with your favorite text editor or with a specialized PO editor, popular are:
+
+ * Poedit (http://www.poedit.net)
+ * Gtranslator (https://projects.gnome.org/gtranslator/)
+ * Viraal (http://virtaal.translatehouse.org)
+
+Add your translation in the `msgstr` fields. Do not replace the original text in the `msgid` fields:
 
 ```pot
 #: hello:5
@@ -23,24 +37,23 @@ msgid "Hello, world!"
 msgstr "世界你好!"
 ```
 
-Note: do not use non breaking space characters to avoid problematic display issues.
+Take notice of the context in which translation strings are used. For some there are comments but for most just a location in the source code, in any case it should give you a hint.
 
-# Update a translation
+Do not use non breaking space characters to avoid problematic display issues.
 
-First generate the required Makefiles from sources:
 
-    $ cd ./gnome-shell-pomodoro && ./autogen.sh --prefix=/usr --datadir=/usr/share
+# Updating a translation
 
-Then generate an updated `gnome-pomodoro.pot` file in `po/` directory and merge
-the existing changes:
-```shell
-$ cd po/
-$ make gnome-pomodoro.pot 
-$ msguniq gnome-pomodoro.pot > gnome-pomodoro.po 
-$ msgmerge --update <locale>.po gnome-pomodoro.po 
-```
+Inside "po" directory execute:
 
-Finally, open the <locale>.po file and check for new or 'fuzzy' strings. This can be done manually with your favorite text editor or automatically with a PO editor.
+    $ intltool-update <locale>
+
+This will update your .po - translation messages and some translations (marking them as _fuzzy_). Open the <locale>.po file and review it. Check for new or _fuzzy_ strings.
+
+To check your progress you can run:
+
+    $ msgfmt -cv <locale>.po
+
 
 # Testing your translation
 
@@ -53,19 +66,21 @@ To launch gnome-pomodoro with a specific locale:
 
     $ LANG=<locale> gnome-pomodoro
 
+
 # Sending your translation
 
-Translations can be sent via GitHub pull request to <https://github.com/codito/gnome-shell-pomodoro>.
+Translations can be sent via GitHub pull request to <https://github.com/codito/gnome-pomodoro>.
 Beware of pulling the source `<locale>.po` file, not the compiled `<locale>.mo` file.
 
 Thank you for your interest in translating gnome-pomodoro!
 
 
-# Original Authors
+# Authors
 
-This guide was originally written by [Remy Marquis](https://github.com/rmarquis/pacaur/blob/master/po/HOWTO) and adapted by [neitsab](https://github.com/neitsab).
+This guide was originally written by [Remy Marquis](https://github.com/rmarquis/pacaur/blob/master/po/HOWTO) and adapted by [Bastien Traverse](https://github.com/neitsab) and [Kamil Prusko](https://github.com/kamilprusko).
 
 
 # Resources
 
-<http://www.gnu.org/software/gettext/manual/gettext.html>
+1. <https://wiki.gnome.org/TranslationProject/LocalisationGuide>
+2. <http://www.gnu.org/software/gettext/manual/gettext.html>
