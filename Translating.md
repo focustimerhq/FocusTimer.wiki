@@ -6,7 +6,7 @@ To start, open a terminal, grab the source code and go to "po" directory
     $ cd po
 
 
-# Adding new translation
+## Adding new translation
 
 You'll need to generate `gnome-pomodoro.pot` file (a .po file template) from the current code:
 
@@ -16,18 +16,18 @@ Then initialize a new `<locale>.po` file where `<locale>` is one of the locales 
 
     $ msginit -l <locale> -i gnome-pomodoro.pot
 
-If applicable, use the 'short' locale (de, es, fr, ...) to make it available to all sublocales. Use the regular locale (en_GB, en_AU, ..., zh_CN, zh_TW) when this is not applicable.
+If applicable, use the _short_ locale (de, es, fr, ...) to make it available to all sublocales. Use the regular locale (en_GB, en_AU, ..., zh_CN, zh_TW) when this is not applicable.
 
 Add new locale to LINGUAS file.
 
 
-# Translating
+## Translating
 
 Open the `<locale>.po` file with your favorite text editor or with a specialized PO editor, popular are:
 
- * Poedit (http://www.poedit.net)
- * Gtranslator (https://projects.gnome.org/gtranslator/)
- * Viraal (http://virtaal.translatehouse.org)
+ * Poedit http://www.poedit.net
+ * Gtranslator https://projects.gnome.org/gtranslator/
+ * Viraal http://virtaal.translatehouse.org
 
 Add your translation in the `msgstr` fields. Do not replace the original text in the `msgid` fields:
 
@@ -42,7 +42,7 @@ Take notice of the context in which translation strings are used. For some there
 Do not use non breaking space characters to avoid problematic display issues.
 
 
-# Updating a translation
+## Updating a translation
 
 Inside "po" directory execute:
 
@@ -55,7 +55,7 @@ To check your progress you can run:
     $ msgfmt -cv <locale>.po
 
 
-# Testing your translation
+## Testing your translation
 
 To test your translation, compile the source `<locale>.po` file and install it on
 your system:
@@ -67,7 +67,7 @@ To launch gnome-pomodoro with a specific locale:
     $ LANG=<locale> gnome-pomodoro
 
 
-# Sending your translation
+## Sending your translation
 
 Translations can be sent via GitHub pull request to <https://github.com/codito/gnome-pomodoro>.
 Beware of pulling the source `<locale>.po` file, not the compiled `<locale>.mo` file.
@@ -75,12 +75,12 @@ Beware of pulling the source `<locale>.po` file, not the compiled `<locale>.mo` 
 Thank you for your interest in translating gnome-pomodoro!
 
 
-# Authors
+## Authors
 
 This guide was originally written by [Remy Marquis](https://github.com/rmarquis/pacaur/blob/master/po/HOWTO) and adapted by [Bastien Traverse](https://github.com/neitsab) and [Kamil Prusko](https://github.com/kamilprusko).
 
 
-# Resources
+## Resources
 
-1. <https://wiki.gnome.org/TranslationProject/LocalisationGuide>
-2. <http://www.gnu.org/software/gettext/manual/gettext.html>
+1. [GNOME Localisation Guide](https://wiki.gnome.org/TranslationProject/LocalisationGuide)
+2. [gettext Manual](http://www.gnu.org/software/gettext/manual/gettext.html)
