@@ -82,7 +82,7 @@ To test your translation compile your .po file and install it on your system:
 Then launch gnome-pomodoro with your locale
 
     $ gnome-pomodoro --quit
-    $ LANG=<locale> gnome-pomodoro
+    $ LANG=<language-code>_<country-code> gnome-pomodoro
 
 
 ## Sending your translation
