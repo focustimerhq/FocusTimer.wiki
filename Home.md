@@ -5,3 +5,6 @@ Welcome to the gnome-shell-pomodoro wiki!
 
 ## Development
 [[Debugging]]
+
+## Integration
+[[Integration]]
