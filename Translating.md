@@ -10,7 +10,7 @@ You'll need to grab gnome-pomodoro source code. Fork it on github and run in ter
 Generate `gnome-pomodoro.pot` file (a .po file template) from the current code
 
     $ cd po
-    $ make gnome-pomodoro.pot-update
+    $ make gnome-pomodoro.pot -update
 
 Then create a new `<locale>.po` file where `<locale>` is one of the locales returned by `locale -a` or is listed [here](https://www.gnu.org/software/gettext/manual/html_node/Usual-Language-Codes.html#Usual-Language-Codes):
 
